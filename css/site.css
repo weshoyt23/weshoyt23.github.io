@@ -127,7 +127,7 @@ footer.site-footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-be
 .portrait>*{width:min(100cqw,100cqh,460px);aspect-ratio:1;border-radius:50%;object-fit:cover}
 .placeholder{display:grid;place-items:center;border:var(--line);background:repeating-linear-gradient(135deg,var(--tile) 0 14px,#DAD8CF 14px 16px)}
 .placeholder span{background:var(--bg);padding:6px 10px}
-.home p{margin:0;max-width:600px;font-size:clamp(16px,1.4vw,19px);text-wrap:balance}
+.home p{margin:0;max-width:680px;font-size:clamp(16px,1.4vw,19px);text-wrap:balance}
 .home nav{display:flex;justify-content:center;gap:clamp(18px,5vw,72px);font-family:var(--mono);font-size:clamp(14px,1.4vw,19px);font-weight:500}
 .home nav>*{padding:10px 0 6px;border-bottom:3px solid transparent}
 .home nav a{border-color:var(--accent);transition:background .15s}

@@ -7,9 +7,6 @@
       t.hidden=!(f==='all'||(t.dataset.type||'').split(' ').indexOf(f)>-1);
     });
   })});
-  // design.html#identity opens the page with that filter on
-  var preset=location.hash&&document.querySelector('.filters button[data-filter="'+location.hash.slice(1).replace(/[^a-z]/g,'')+'"]');
-  if(preset){preset.click();preset.closest('.bar').scrollIntoView()}
   var dlg=document.querySelector('dialog.lb');
   if(!dlg)return;
   document.querySelectorAll('[data-lightbox]').forEach(function(t){t.addEventListener('click',function(){

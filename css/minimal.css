@@ -1,7 +1,8 @@
 /* Design page, minimal: one quiet tile per job */
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-display:swap}
 body.min{background:#fff}
-.min .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,3vw,40px) clamp(24px,3.4vw,44px)}
-.min .top h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,50px);line-height:1.04;letter-spacing:.005em}
+.min .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,3vw,40px) clamp(24px,3.4vw,44px)}
+.min .top h1{margin:0;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
 .min .top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px;font-size:15px;color:#6b6a66}
 .min .top nav a{padding:10px 0}
 .min .top nav a:hover,.min .top nav [aria-current]{color:var(--ink)}
@@ -10,4 +11,4 @@ body.min{background:#fff}
 .tiles img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 .tiles>:hover img{opacity:.86}
 .min dialog.lb{background:#fff}
-@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:40px}.min .top nav{gap:0 16px;font-size:14px}}
+@media (max-width:640px){.min .top{flex-direction:column;gap:2px;padding-block:24px 14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:40px}.min .top nav{gap:0 16px;font-size:14px}}

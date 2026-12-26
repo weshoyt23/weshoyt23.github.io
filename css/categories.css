@@ -1,0 +1,57 @@
+/* Design page, shown by category: one big image per category */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px 32px;padding:10px var(--pad);background:var(--bg);border-bottom:var(--line);font-family:var(--mono);font-size:14px}
+.jump a{padding:8px 0 5px;border-bottom:3px solid transparent}
+.jump a:hover,.jump a.on{border-color:var(--accent)}
+.cat{border-bottom:var(--line);scroll-margin-top:52px}
+.stage{position:relative;overflow:hidden;height:clamp(560px,60vw,1080px);isolation:isolate}
+.cat h2{position:absolute;left:0;bottom:0;z-index:10;margin:0;padding:.24em .3em .02em var(--pad);background:var(--bg);font-family:var(--display);font-weight:400;font-size:clamp(46px,7vw,120px);line-height:1.02;text-transform:uppercase;pointer-events:none}
+.cat ul{list-style:none;margin:0;padding:18px var(--pad) 26px;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:17px;font-weight:500}
+.cat li>*{display:inline-block;padding:8px 0 4px;border:0;border-bottom:3px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer}
+.cat li>:hover{border-color:var(--accent)}
+.stage button,.stage a{cursor:pointer}
+.stage :focus-visible{outline-offset:-6px;outline-width:4px}
+
+/* Promotional & Print: prints cropped in close, uneven sizes, menus lying across the seams */
+.prints{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:repeat(20,minmax(0,1fr))}
+.piece{position:relative;overflow:hidden;padding:0;border:0;background:var(--tile)}
+.piece img,.sheet img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.piece:hover img{transform:scale(1.06)}
+.gatorade{grid-area:1/1/21/9}
+.burger{grid-area:1/9/13/19}
+.pelican{grid-area:1/19/9/25}
+.dew{grid-area:13/9/21/20}
+.neon{grid-area:9/19/21/25}
+.gatorade img{object-position:42% 40%}
+.burger img{object-position:47% 50%}
+.dew img{object-position:28% 50%}
+.neon img{object-position:0 30%}
+.sheet{position:absolute;z-index:2;padding:0;border:0;background:none;width:21%;aspect-ratio:9/16;box-shadow:0 18px 40px rgba(0,0,0,.38);transform:rotate(var(--r));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sheet:hover{transform:rotate(var(--r)) translateY(-3%)}
+.sheet.a{left:56%;top:58%;--r:-9deg}
+.sheet.b{left:68%;top:48%;--r:7deg}
+
+/* Logos: die-cut stickers */
+.stickers{background:var(--accent)}
+.sticker{position:absolute;left:var(--l);top:var(--t);width:var(--w);padding:0;border:0;background:none;translate:var(--dx,0) var(--dy,0);rotate:var(--r,0deg);filter:drop-shadow(0 2px 2px rgba(60,15,0,.35)) drop-shadow(0 10px 14px rgba(60,15,0,.22));transition:scale .25s}
+.sticker img{width:100%;pointer-events:none;user-select:none}
+.sticker:hover{scale:1.05}
+@media (hover:hover){.sticker{cursor:grab}.sticker.held{cursor:grabbing;scale:1.08}}
+
+/* Editorial: a wall of spreads running off every edge */
+.wall{display:block;background:#B5B0A3}
+.rows{position:absolute;left:-14%;top:50%;width:128%;display:grid;gap:1.3vw;transform:translateY(-50%) rotate(-9deg)}
+.rows>div{display:flex;gap:1.3vw;transform:translateX(calc(var(--o) + var(--p,0)*var(--d)*1vw))}
+.rows img{flex:none;width:37vw;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+
+@media (max-width:760px){
+  .jump{gap:4px 18px;font-size:13px}
+  .stage{height:min(165vw,86svh);min-height:520px}
+  .cat h2{font-size:clamp(40px,13.5vw,84px)}
+  .gatorade{grid-area:1/1/12/13}.burger{grid-area:1/13/9/25}.pelican{grid-area:9/13/15/25}.dew{grid-area:12/1/18/13}.neon{grid-area:15/13/21/25}
+  .dew{grid-row-end:21}
+  .sheet{width:38%}.sheet.a{left:34%;top:48%}.sheet.b{left:66%;top:56%}
+  .sticker{left:var(--ml);top:var(--mt);width:var(--mw)}
+  .rows{left:-60%;width:220%;gap:2.4vw}.rows>div{gap:2.4vw}.rows img{width:76vw}
+}
+@media (prefers-reduced-motion:reduce){.piece:hover img,.sticker:hover,.sheet:hover{scale:none}}

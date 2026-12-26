@@ -37,6 +37,7 @@ body.min{--title:"Source Sans 3",sans-serif;background:#fff}
 .set h2{margin:0 0 16px;font-family:var(--title);font-weight:600;font-size:20px;line-height:1.2}
 .set p{margin:-8px 0 16px;color:#6b6a66}
 .set>div{display:grid;gap:clamp(10px,1.8vw,24px);align-items:start}
+.set>div+div{margin-top:clamp(10px,1.8vw,24px)}
 .set .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .set .two img{aspect-ratio:3/2;object-fit:cover}
 .set .three{grid-template-columns:repeat(3,minmax(0,1fr))}

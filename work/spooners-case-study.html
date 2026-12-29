@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spooners UX case study | Wesley McDaniel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Wesley McDaniel designed Spooners, a recipe library app that keeps handwritten and printed recipes, what a usability review found, and what got fixed first.">
+<link rel="icon" type="image/svg+xml" href="../img/spooners/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17233f;--muted:#5b6478;--line:#e1e4ea;--yellow:#fbdc74;--pink:#f4b3ad;--blue:#2352bd;--red:#c4301c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(54px,9vw,104px);line-height:1}
+h2{font-size:clamp(32px,4.4vw,50px);max-width:20ch}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+p{max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+section,header,footer{padding-inline:max(20px,calc((100% - 1160px)/2))}
+section{padding-block:clamp(56px,8vw,104px);display:grid;gap:clamp(28px,4vw,48px)}
+.lead{display:grid;gap:18px}
+.lead p{font-size:clamp(18px,1.6vw,20px)}
+.yellow{background:var(--yellow)}.pink{background:#fbe4e1}.groups{background:var(--pink)}.blue{background:var(--blue);color:#fff}.dark{background:var(--ink);color:#fff}
+.blue a:focus-visible,.dark a:focus-visible{outline-color:#fff}
+.phone{border-radius:clamp(18px,2.6vw,32px);width:100%;box-shadow:0 0 0 1px #17233f1f,0 18px 40px #17233f29}
+figcaption{font-size:15px;line-height:1.45;padding-top:14px;max-width:46ch}
+figcaption b{display:block;font-size:17px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:22px;font-weight:500}
+.bar a{display:inline-block;padding:10px 0;text-decoration:none}.bar a:hover{text-decoration:underline}
+
+.hero{background:var(--yellow);padding-block:0;overflow:hidden}
+.hero .split{align-items:start;padding-top:clamp(20px,4vw,48px)}
+.hero .words{display:grid;gap:22px;padding-bottom:clamp(32px,6vw,80px)}
+.hero .words>img{height:clamp(104px,13vw,158px);width:auto}
+.hero .words p{font-size:clamp(20px,2.1vw,26px);line-height:1.35;max-width:26ch}
+.trio{position:relative;height:clamp(430px,50vw,640px)}
+.trio img{position:absolute;width:50%}
+.trio img:nth-child(1){left:-4%;top:0}.trio img:nth-child(2){right:0;top:12%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px;padding-block:32px;border-bottom:1px solid var(--line)}
+section.factband{padding-block:0}
+dt{font-size:15px;color:var(--muted)}dd{font-weight:500;line-height:1.4;padding-top:2px}
+
+.finds{display:grid}
+.finds>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:10px 48px;padding-block:20px;border-top:1px solid var(--line);align-items:center}
+.meter{display:grid;gap:8px}
+.meter span{display:flex;align-items:baseline;gap:12px}.meter em{font-style:normal}.meter small{font-size:15px;color:var(--muted);white-space:nowrap}
+.meter b{flex:none;min-width:2.1em;font:400 38px/1 'Young Serif',Georgia,serif}
+.meter i{display:block;height:16px;border-radius:4px;background:#f0f1f4;overflow:hidden}
+.meter i::before{content:'';display:block;height:100%;width:var(--w);background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:14px 20px 14px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+thead th{border:0;color:var(--muted);font-size:15px;padding-block:0 10px}tbody th{font-weight:600}
+tr.us>*{background:var(--yellow);border-color:var(--yellow)}tr.us>:first-child{box-shadow:-16px 0 var(--yellow)}
+.spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.spaces>div{padding:30px clamp(18px,2.4vw,32px) 34px;display:grid;gap:8px;align-content:start}
+.spaces h3{font:400 30px/1.1 'Young Serif',Georgia,serif}
+.spaces>:first-child{border-radius:18px 0 0 18px}.spaces>:last-child{border-radius:0 18px 18px 0}
+blockquote{margin:0;font-size:19px;line-height:1.4}
+.said{display:grid;gap:6px;padding-top:18px}.said small{font-size:15px;color:var(--muted)}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.logos img{border-radius:12px;width:100%;box-shadow:0 0 0 1px #17233f1f}
+.logos .pick img{box-shadow:0 0 0 4px var(--ink)}
+.swatch{display:grid;grid-template-columns:repeat(11,1fr);border-radius:18px;overflow:hidden}
+.swatch span{padding:64px 0 14px 12px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.issues{display:grid;list-style:none;padding:0;counter-reset:n}
+.issues li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 40px;padding-block:24px;border-top:1px solid #ffffff40}
+.issues small{display:block;font-size:15px;color:#c9d0de}
+.issues h3 small{font-weight:400;padding-top:4px}
+.fix{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.fix .lead h3{font:400 clamp(26px,2.6vw,32px)/1.15 'Young Serif',Georgia,serif}.fix .lead p{font-size:17px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:start}
+.pair figcaption{padding:0 0 10px;font-size:17px;font-weight:600}
+.pair .phone{border-radius:clamp(12px,2.2vw,28px)}
+.note{font-size:15px;color:var(--muted);max-width:76ch}
+.dark .note,.blue .note{color:#dfe5f3}.pink .note,.yellow .note{color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+.plan div{display:grid;gap:8px;align-content:start;border-top:4px solid var(--ink);padding-top:16px}
+.plan ul{padding-left:20px;display:grid;gap:6px}
+footer{padding-block:40px;display:grid;gap:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{max-width:90ch}
+@media(max-width:820px){
+ .split,.fix,.finds>div,.issues li{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:1fr 1fr}
+ .fix+.fix{margin-top:28px}
+ .hero .words{padding-bottom:0}.trio{height:min(118vw,620px)}
+ .spaces{grid-template-columns:minmax(0,1fr)}.spaces>:first-child{border-radius:18px 18px 0 0}.spaces>:last-child{border-radius:0 0 18px 18px}
+ .plan,.logos{grid-template-columns:minmax(0,1fr)}
+ .swatch{grid-template-columns:repeat(4,1fr)}.swatch span:last-child{grid-column:span 2}.swatch span{padding-top:44px}
+ .split .solo{max-width:330px;margin-inline:auto}
+}
+@media(max-width:640px){
+ .three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 26px;gap:18px}
+ .three>*{flex:0 0 76%;scroll-snap-align:center}
+ thead{display:none}tr{display:grid;padding-block:14px;border-top:1px solid var(--line)}th,td{border:0;padding:3px 0}td{display:grid;grid-template-columns:8.5em 1fr;gap:10px}td::before{content:attr(data-l);color:var(--muted)}
+ tr.us{margin-inline:-20px;padding-inline:20px;background:var(--yellow)}tr.us>:first-child{box-shadow:none}tr.us td::before{color:var(--ink)}
+}
+.short{display:grid;gap:0}.short>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:4px 32px;padding-block:18px;border-top:1px solid var(--line);align-items:baseline}
+.short dt{font:400 22px/1.2 'Young Serif',Georgia,serif;color:var(--ink)}.short dd{font-size:19px;font-weight:400;max-width:60ch;padding:0}
+@media(max-width:640px){.short>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="yellow bar"><a href="../index.html">Wesley McDaniel</a><span style="padding:10px 0">UX case study, December 2026</span></header>
+<main>
+<section class="hero">
+ <div class="split">
+  <div class="words"><img src="../img/spooners/logo.svg" width="381" height="548" alt="Spooners logo: a red spoon and a blue spoon cuddling"><h1>Spooners</h1><p>A recipe library for the recipes that only exist on paper, and the people you’d share them with.</p></div>
+  <div class="trio"><img class="phone" src="../img/spooners/library.webp" width="720" height="1558" alt="My recipes screen: category tabs over colored tiles with cropped food drawings"><img class="phone" src="../img/spooners/recipe.webp" width="720" height="1558" alt="A recipe page showing the original handwritten card and one thing to check"></div>
+ </div>
+</section>
+<section class="factband"><dl class="facts">
+ <div><dt>My role</dt><dd>Product designer. The concept, creative direction and final calls were mine.</dd></div>
+ <div><dt>Claude’s part</dt><dd>Drafted screens, transcribed my collection, wrote the code and ran the usability review.</dd></div>
+ <div><dt>Scope</dt><dd>Phone-first website, brand and usability review</dd></div>
+ <div><dt>Time</dt><dd>About 8 hours from brief to a live first version</dd></div>
+</dl></section>
+
+<section>
+ <div class="lead"><h2>The short version</h2></div>
+ <dl class="short">
+  <div><dt>Problem</dt><dd>I had about 250 photos of recipes. You can’t search a photo for “lemon” or hand your family the whole collection.</dd></div>
+  <div><dt>Insight</dt><dd>Plenty of apps scan recipes. The three I compared don’t mention telling you when a reading might be wrong.</dd></div>
+  <div><dt>Design</dt><dd>Keep the original page beside the recipe, and ask about anything doubtful.</dd></div>
+  <div><dt>Result</dt><dd>Live, with all 278 of my recipes in it. Not yet tested with other people.</dd></div>
+ </dl>
+</section>
+
+<section class="yellow">
+ <div class="split">
+  <div class="lead"><h2>When the app isn’t sure, it says so</h2>
+   <p>A smudged 3 can look like a 2, and one wrong number can ruin dinner. So Spooners shows the original, asks about the exact spot and leaves the answer to you.</p>
+   <p>That came from a content audit of my own collection: 117 of the 278 recipes had at least one spot worth asking about.</p></div>
+  <figure><img src="../img/spooners/desktop.webp" width="1600" height="1000" alt="Desktop recipe page: a yellow box asks whether it is 3 cups of stock, beside the original handwritten card" style="border-radius:14px;box-shadow:0 18px 40px #17233f29"></figure>
+ </div>
+</section>
+
+<section class="pink">
+ <div class="lead"><h2>Three places, and a color for each</h2><p>Everything starts private and only moves outward when you send it. The header color tells you where you are.</p></div>
+ <div class="three">
+  <figure><img class="phone" src="../img/spooners/library.webp" width="720" height="1558" loading="lazy" alt="My recipes screen with a yellow header and colored recipe tiles"><figcaption><b>My recipes: only you</b>Every recipe lands here first.</figcaption></figure>
+  <figure><img class="phone" src="../img/spooners/group.webp" width="720" height="1558" loading="lazy" alt="A group feed with a pink header, a shared cherry pie recipe and a question asking for a stuffing recipe"><figcaption><b>Groups: people you invite</b>I asked for sharing by category, because sending 278 recipes one at a time wasn’t realistic.</figcaption></figure>
+  <figure><img class="phone" src="../img/spooners/public.webp" width="720" height="1558" loading="lazy" alt="Public feed with a blue header and recipes from other people"><figcaption><b>Public: anyone on Spooners</b>It asks for the source first. Original photos stay private.</figcaption></figure>
+ </div>
+</section>
+
+<section>
+ <div class="lead"><h2>Too childish, too bland, then right in the middle</h2><p>I turned down two directions before the look landed.</p></div>
+ <div class="three">
+  <figure><img class="phone" src="../img/spooners/v1.webp" width="720" height="1558" loading="lazy" alt="First draft: bright yellow header, rounded lettering and full food illustrations"><figcaption><b>Round one</b>“It’s a bit childish.”</figcaption></figure>
+  <figure><img class="phone" src="../img/spooners/v2.webp" width="720" height="1558" loading="lazy" alt="Second draft: white background, pale plain tiles and no illustrations"><figcaption><b>Round two</b>“That’s a little too bland.”</figcaption></figure>
+  <figure><img class="phone" src="../img/spooners/v3.webp" width="720" height="1558" loading="lazy" alt="Third draft: soft yellow header and colored tiles with cropped food drawings"><figcaption><b>Round three</b>Clean type from two, color and food from one.</figcaption></figure>
+ </div>
+ <div class="lead"><h3>Eleven categories, eleven colors, one text color</h3><p>You can spot a dessert before reading its title. Navy text has at least 7.3 to 1 contrast on every one. The guideline asks for 4.5.</p></div>
+ <div class="swatch" id="swatch"></div>
+</section>
+
+<section class="blue">
+ <div class="lead"><h2>Then I went looking for what doesn’t work</h2><p>A usability review, done with Claude, found five problems. All five have been addressed in the live site. These two changed it most.</p></div>
+ <div class="fix">
+  <div class="lead"><h3>Search that knows what you meant</h3><p>Search took every word literally. Now it handles plurals, common swaps and small typos, and tells you when it changed your word.</p><p>In my collection, “scallion” went from 18 results to 54, and “chiken” from none to 42.</p></div>
+  <div class="pair">
+   <figure><figcaption>Before</figcaption><img class="phone" src="../img/spooners/before-search.webp" width="720" height="700" loading="lazy" alt="Old search for the misspelled word chiken: nothing found, try fewer words"></figure>
+   <figure><figcaption>After</figcaption><img class="phone" src="../img/spooners/after-search.webp" width="720" height="700" loading="lazy" alt="New search for chiken: it says it is showing chicken and lists a skillet chicken recipe"></figure>
+  </div>
+ </div>
+ <div class="fix">
+  <div class="lead"><h3>One question, one tap</h3><p>153 questions were waiting, and “All good” was a confusing answer to “3 or 2?” Now each question gets its own screen.</p><p>The concept zoomed in on the smudge. The app can’t locate it on the page, so the live version shows the whole card and lets you zoom.</p></div>
+  <div class="pair">
+   <figure><figcaption>Concept</figcaption><img class="phone" src="../img/spooners/ccheck.webp" width="720" height="1558" loading="lazy" alt="Concept: a zoomed photo with a yellow box around a smudged number, and buttons for 3 cups or 2 cups"></figure>
+   <figure><figcaption>Live</figcaption><img class="phone" src="../img/spooners/live-check.webp" width="720" height="1558" loading="lazy" alt="Live check screen: the whole handwritten card, the question, the current ingredient line, and buttons for 3 cups or 2 cups"></figure>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="lead"><h2>What happens next</h2></div>
+ <div class="plan">
+  <div><h3>Watch five people use it</h3><p>Join a group, find a recipe, add one, then cook from it. This comes before any new features.</p></div>
+  <div><h3>Prove the photo reading</h3><p>It has only been tested with sample answers. Next is counting its mistakes on real pages.</p></div>
+  <div><h3>Fix the yellow</h3><p>It means My recipes, Breakfast and “please check.” Warnings are getting a color of their own.</p></div>
+ </div>
+</section>
+</main>
+<footer><p style="font-size:17px;color:var(--ink)"><a href="spooners.html">Back to Spooners</a></p><p>Design and direction by <a href="../index.html">Wesley McDaniel</a>. Screens, code, photo transcription, app comparison and usability review made with Claude, under my direction. Logo art generated in Midjourney. Photo reading uses Google’s Gemini.</p><p>Recipes, people and the handwritten card in these screens are made-up samples. The app comparison covers the App Store listings for OrganizEat, Recipe Keeper and Paprika, read in December 2026.</p></footer>
+<script>
+{
+const sw=[['Dinner','#ef9c8a'],['Salads','#a9d0ae'],['Sides','#d8dc8c'],['Soups','#f6c47c'],['Breakfast','#fbdc74'],['Breads','#a9d2ea'],['Desserts','#c5b6e6'],['Sauces','#9ed5d6'],['Appetizers','#f4b3ad'],['Snacks','#ecd0a4'],['Drinks','#b7c8ee']];
+document.getElementById('swatch').innerHTML=sw.map(([n,c])=>`<span style="background:${c}">${n}</span>`).join('');
+}
+</script>
+</body>
+</html>

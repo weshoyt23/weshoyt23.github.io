@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wing Repair Co. UX case study | Wesley McDaniel</title>
+<meta name="description" content="How Wesley McDaniel redesigned the website for The Wing Repair Co., a recovery community in Austin, so it offers help before it asks for any.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/minimal.css">
+<style>
+/* UX case study: same white page and Inter text as the rest of the site, headings in Young Serif */
+.case{--soft:#6b6a66;--rule:#e9e8e4;--panel:#f5f4f1;--gap:clamp(20px,3vw,40px)}
+.case.project{display:block}
+.case h1,.case h2,.case h3,.case dt,.case .num{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.case h1{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.03;letter-spacing:-.02em}
+.case h2{margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1.12;max-width:20em}
+.case h3{margin:0;font-size:21px;line-height:1.25}
+.case p{margin:0;max-width:38em;text-wrap:pretty}
+.case a.text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.case a.text:hover{color:var(--soft)}
+.case section{display:grid;gap:var(--gap);padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--rule)}
+.case .open{border:0;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(32px,4vw,56px)}
+.case .lead{display:grid;gap:14px}
+.case .lead p{font-size:18px;line-height:1.55}
+.case .open .lead p{font-size:clamp(19px,1.8vw,23px);line-height:1.4;max-width:30em}
+.case .frame img{outline:1px solid var(--rule)}
+.case .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:4%;background:var(--panel);padding:clamp(18px,5vw,64px) clamp(18px,5vw,64px) 0;overflow:hidden}
+.case .hero img{min-width:0;height:auto}
+.case .hero .d{width:76%}
+.case .hero .p{width:20%}
+.case dl{margin:0}.case dd{margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,40px);padding-bottom:clamp(40px,5vw,72px)}
+.facts dt{margin-bottom:4px;font-size:18px}
+.facts dd{font-size:15px;color:var(--soft)}
+.short>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px var(--gap);padding-block:18px;border-top:1px solid var(--rule);align-items:baseline}
+.short dt{font-size:21px}.short dd{font-size:18px;max-width:38em}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+.thirds h3{margin-bottom:8px}
+.finds{position:sticky;top:32px}
+.beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:center}
+.beside .words{display:grid;gap:10px}
+.case table{width:100%;border-collapse:collapse}
+.case th,.case td{padding:14px 20px 14px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top;font-weight:400}
+.case thead th{border:0;color:var(--soft);font-size:14px;padding-block:0 8px}
+.case tbody th{width:22%;font-weight:600}
+.finds{list-style:none;margin:0;padding:0}
+.finds li{padding-block:18px;border-top:1px solid var(--rule)}
+.finds li:first-child{border:0;padding-top:0}
+.finds p{margin-top:4px;color:var(--soft)}
+.order ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;counter-reset:n}
+.order li{counter-increment:n;display:flex;gap:14px;padding:13px 16px;background:var(--panel)}
+.order li::before{content:counter(n);width:1em;color:var(--soft)}
+.order li.ask{background:var(--ink);color:#fff}
+.order li.ask::before{color:#fff}
+.order li span{margin-left:auto;font-size:14px;white-space:nowrap}
+.case .small{font-size:14px;color:var(--soft);max-width:60em}
+.case .plan h3{padding-top:16px;border-top:2px solid var(--ink)}
+@media (max-width:760px){
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.halves,.beside{grid-template-columns:minmax(0,1fr)}
+.finds{position:static}
+.halves.keep{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.thirds.stack{grid-template-columns:minmax(0,1fr)}
+.thirds.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,3vw,40px));padding-inline:clamp(16px,3vw,40px)}
+.thirds.phones figure{flex:0 0 72%;scroll-snap-align:center}
+.short>div{grid-template-columns:minmax(0,1fr)}
+.case thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.case tr{display:grid;padding-block:14px;border-top:1px solid var(--rule)}
+.case th,.case td,.case tbody th{width:auto;border:0;padding:2px 0}
+.case td::before{content:attr(data-l) ": ";color:var(--soft)}
+}
+</style>
+</head>
+<body class="min">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="name"><a href="../index.html">Wesley McDaniel</a></p>
+  <nav aria-label="Main"><a href="../design.html" aria-current="true">Design</a><a href="../threads.html">Threads</a><a href="../contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<article class="project case">
+
+<section class="open">
+<div class="lead"><h1>Offer help before asking for it</h1>
+<p>A new website for The Wing Repair Co., a recovery community being built in Austin for people, families and their pets.</p></div>
+<div class="hero"><img class="d" src="../img/wrc-case/home.webp" width="1600" height="1000" alt="Redesigned homepage on desktop: Recovery without sacrifice, a Talk to us button and the client’s original winged logo"><img class="p" src="../img/wrc-case/phone-welcome.webp" width="720" height="1558" alt="The same homepage on a phone"></div>
+</section>
+
+<dl class="facts">
+<div><dt>My role</dt><dd>Designer. The direction, the order of the page and the final calls were mine.</dd></div>
+<div><dt>Claude’s part</dt><dd>Drew the structure from the original site, shaped how visitors are greeted and drafted the pages with me.</dd></div>
+<div><dt>Scope</dt><dd>Five-page website, for phone and desktop, 2026</dd></div>
+<div><dt>Status</dt><dd>Built and waiting for the client’s review. Not live yet.</dd></div>
+</dl>
+
+<section>
+<h2>The short version</h2>
+<dl class="short">
+<div><dt>Problem</dt><dd>The organization needs donations to get started, but the people it hopes to serve may be struggling when they arrive.</dd></div>
+<div><dt>Insight</dt><dd>My first version asked for a survey and a donation before it offered anything. It also sounded as if treatment was already available.</dd></div>
+<div><dt>Design</dt><dd>Show what help exists today, then what is being built, and ask for money near the end.</dd></div>
+<div><dt>Result</dt><dd>A five-page site, ready for the client to review. It hasn’t been tested with visitors yet.</dd></div>
+</dl>
+</section>
+
+<section>
+<div class="lead"><h2>Where it started</h2>
+<p>The client had already built a website with GoDaddy’s website builder. Its structure and words were the starting point, and we rebuilt the design from the ground up.</p></div>
+<div class="halves keep frame">
+<figure><a href="../img/wrc-case/original.webp"><img src="../img/wrc-case/original.webp" width="1200" height="3728" alt="The client’s original homepage, full length: teal banner, survey, mission and contact form" loading="lazy"></a><figcaption>Original site, built by the client. Stock photos are blurred.</figcaption></figure>
+<figure><a href="../img/wrc-case/redesign.webp"><img src="../img/wrc-case/redesign.webp" width="1200" height="3688" alt="The redesigned homepage, full length: welcome, help today, what is planned, ways to take part, donations and contact form" loading="lazy"></a><figcaption>Redesigned site</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Homepage</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
+<tbody>
+<tr><th scope="row">Opening line</th><td data-l="Original">“Empowering Your Healing Journey”</td><td data-l="Redesign">“Recovery without sacrifice.”</td></tr>
+<tr><th scope="row">First button</th><td data-l="Original">Community survey</td><td data-l="Redesign">Talk to us</td></tr>
+<tr><th scope="row">What is open today</th><td data-l="Original">Not stated</td><td data-l="Redesign">Treatment isn’t open yet, but a conversation is</td></tr>
+<tr><th scope="row">Crisis help</th><td data-l="Original">None</td><td data-l="Redesign">988 and SAMHSA’s helpline, in the second section</td></tr>
+<tr><th scope="row">Donations</th><td data-l="Original">On a separate page</td><td data-l="Redesign">Near the end, with what the money pays for</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<div class="lead"><h2>My first version asked too early</h2>
+<p>The client loved it. His notes were about the brand, not the page, so I went back and reviewed the page myself.</p></div>
+<div class="halves">
+<figure class="frame"><a href="../img/wrc-website.webp"><img src="../img/wrc-website.webp" width="1600" height="2844" alt="First version of the homepage, with survey and donate buttons in the opening banner" loading="lazy"></a><figcaption>First version</figcaption></figure>
+<ul class="finds">
+<li><h3>It asked before it offered</h3><p>The opening banner had two buttons: take a survey, or donate.</p></li>
+<li><h3>It sounded open already</h3><p>The page said the organization “provides” rehabilitation. Today it can offer a conversation.</p></li>
+<li><h3>Crisis help came last</h3><p>The 988 line sat in the footer, below every other request.</p></li>
+<li><h3>The form didn’t say who reads it</h3><p>It invited people to write about recovery without a word on privacy.</p></li>
+<li><h3>Events led nowhere</h3><p>It was in the menu, but there was nothing behind it.</p></li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="lead"><h2>I moved the ask to the end</h2>
+<p>I wanted to show the organization’s model first and ask for money second. A donor now reads the same story as someone looking for help, and reaches the request knowing what it pays for.</p></div>
+<div class="halves order">
+<div><h3>First version</h3><ol>
+<li class="ask">Survey and donate buttons <span>Asks for money</span></li>
+<li>Our mission</li>
+<li class="ask">Survey, give, join the board <span>Asks for money</span></li>
+<li>Contact form</li>
+<li>988 crisis line</li>
+</ol></div>
+<div><h3>Care first</h3><ol>
+<li>Welcome, with “Talk to us”</li>
+<li>Help today, with 988</li>
+<li>Why companions stay together</li>
+<li>What is being built</li>
+<li>Survey, board and fundraiser event</li>
+<li class="ask">Donate <span>Asks for money</span></li>
+<li>Contact form</li>
+</ol></div>
+</div>
+<p class="small">A small Donate link stays in the top menu, so someone who arrives ready to give doesn’t have to scroll.</p>
+</section>
+
+<section>
+<div class="lead"><h2>Planned for the phone too</h2>
+<p>I expect most visitors to arrive on a phone or tablet, so I planned both layouts together. The wireframe came after the first design, once I knew the order had to change.</p></div>
+<div class="beside">
+<figure class="frame"><a href="../img/wrc-case/wireframe.webp"><img src="../img/wrc-case/wireframe.webp" width="1200" height="2400" alt="Black and white wireframe of the care-first homepage at desktop and phone sizes" loading="lazy"></a><figcaption>Care-first wireframe</figcaption></figure>
+<div class="thirds phones frame">
+<figure><a href="../img/wrc-case/phone-today.webp"><img src="../img/wrc-case/phone-today.webp" width="720" height="1558" alt="Phone screen: what we can offer today, with a conversation and two phone lines" loading="lazy"></a><figcaption>Help today</figcaption></figure>
+<figure><a href="../img/wrc-case/phone-shape.webp"><img src="../img/wrc-case/phone-shape.webp" width="720" height="1558" alt="Phone screen: take the survey, join our board or come to The Veil" loading="lazy"></a><figcaption>Ways to take part</figcaption></figure>
+<figure><a href="../img/wrc-case/phone-donate.webp"><img src="../img/wrc-case/phone-donate.webp" width="720" height="1558" alt="Phone screen: the donation request, followed by the contact form" loading="lazy"></a><figcaption>Then the ask</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Three changes that matter most</h2>
+<div class="beside">
+<div class="words"><h3>Say what is open today</h3><p>Treatment isn’t open yet, so the page says so and offers a conversation. Two free phone lines sit beside it for anyone who can’t wait.</p></div>
+<figure class="frame"><a href="../img/wrc-case/today.webp"><img src="../img/wrc-case/today.webp" width="1600" height="596" alt="What we can offer today: a conversation, the 988 line and SAMHSA’s treatment referral line" loading="lazy"></a></figure>
+</div>
+<div class="beside">
+<div class="words"><h3>Label what is only planned</h3><p>The home, the pet care and the family support each carry a “Planned” tag, so nobody mistakes a plan for an open service.</p></div>
+<figure class="frame"><a href="../img/wrc-case/building.webp"><img src="../img/wrc-case/building.webp" width="1600" height="658" alt="What we’re building: a recovery home, care for pets and family support, each tagged Planned" loading="lazy"></a></figure>
+</div>
+<div class="beside">
+<div class="words"><h3>Tell donors where the money goes</h3><p>My first version said gifts fund the home, pet care and family support. I asked the client, and the real answer was a working board, research and development, and land. Now the page says that.</p></div>
+<figure class="frame"><a href="../img/wrc-case/donate.webp"><img src="../img/wrc-case/donate.webp" width="1600" height="541" alt="Help make it possible: a working board, research and development for our model, and buying land" loading="lazy"></a></figure>
+</div>
+</section>
+
+<section>
+<div class="lead"><h2>Then it grew into a full website</h2>
+<p>Four more pages follow the same style, using the client’s own words and photos where possible. Events has a real page now.</p></div>
+<div class="halves keep frame">
+<figure><a href="../img/wrc-case/page-about.webp"><img src="../img/wrc-case/page-about.webp" width="1200" height="750" alt="About page: Healing without sacrifice" loading="lazy"></a><figcaption>About</figcaption></figure>
+<figure><a href="../img/wrc-case/page-events.webp"><img src="../img/wrc-case/page-events.webp" width="1200" height="750" alt="Events page: The Veil: Awakening, with date, place and tickets" loading="lazy"></a><figcaption>Events</figcaption></figure>
+<figure><a href="../img/wrc-case/page-partners.webp"><img src="../img/wrc-case/page-partners.webp" width="1200" height="750" alt="Partners page: Partners in recovery" loading="lazy"></a><figcaption>Partners</figcaption></figure>
+<figure><a href="../img/wrc-case/page-board.webp"><img src="../img/wrc-case/page-board.webp" width="1200" height="750" alt="Board page: Join our founding board" loading="lazy"></a><figcaption>Join our board</figcaption></figure>
+</div>
+<p>The site is set up to be hosted through GitHub. I had the client open the account under the business name and add me as an editor, so the organization owns its own website.</p>
+</section>
+
+<section>
+<h2>What supports this order</h2>
+<div class="thirds stack">
+<div><h3>Donors look for the mission</h3><p>In a Nielsen Norman Group study, donors most wanted to know what an organization does and how it uses donations. Only 4% of the homepages answered the second. <a class="text" href="https://www.nngroup.com/articles/donation-usability/">Nielsen, 2009</a></p></div>
+<div><h3>Honesty builds trust</h3><p>Safety, trustworthiness and transparency are among the principles of trauma-informed care. Saying what isn’t open yet follows from them. <a class="text" href="https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs">SAMHSA</a></p></div>
+<div><h3>Words can add stigma</h3><p>Person-first language is recommended when writing about addiction, so the request describes what gets built, not someone’s worst moment. <a class="text" href="https://nida.nih.gov/nidamed-medical-health-professionals/health-professions-education/words-matter-terms-to-use-avoid-when-talking-about-addiction">NIDA</a></p></div>
+</div>
+</section>
+
+<section>
+<h2>What happens next</h2>
+<div class="thirds stack plan">
+<div><h3>Client review</h3><p>He has seen the care-first draft and may still change the order.</p></div>
+<div><h3>Watch five people use it</h3><p>I chose this order without interviewing anyone. Next time I would do that first, so testing comes before anything new.</p></div>
+<div><h3>Launch</h3><p>Connect the contact form, then move the web address over from the original site.</p></div>
+</div>
+<p class="small">Design and direction by Wesley McDaniel. Pages and wireframes made with Claude, under my direction, with support from Adobe Illustrator and InDesign. The winged logo in the redesign is the client’s own.</p>
+</section>
+
+</article>
+<nav class="onward" aria-label="Projects"><a href="wing-repair-co.html">Back to The Wing Repair Co.</a><a href="spooners-case-study.html">Next case study: Spooners</a></nav>
+</main>
+<script src="../js/zoom.js"></script>
+</body>
+</html>
